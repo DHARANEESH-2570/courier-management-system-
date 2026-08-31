@@ -1,0 +1,9 @@
+PORT=3000
+NODE_ENV=development
+JWT_SECRET=change-me-to-a-strong-secret
+POSTGRES_URL=postgres://postgres:password@postgres:5432/courierdb
+MONGO_URL=mongodb://mongo:27017/tracking
+MAPBOX_TOKEN=pk.your_mapbox_token_here
+STRIPE_SECRET=sk_test_xxx
+TWILIO_SID=ACxxxxxxxx
+TWILIO_AUTH_TOKEN=auth_token

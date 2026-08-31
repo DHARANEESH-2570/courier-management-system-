@@ -1,0 +1,1 @@
+Add your architecture PNG/SVG files in this folder.

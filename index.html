@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Admin Portal - Courier</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    /* Minimal attractive + animated UI (CSS only) */
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;background:linear-gradient(135deg,#f7fbff,#e8f0ff);height:100vh;display:flex;align-items:center;justify-content:center}
+    .card{background:white;border-radius:16px;padding:28px;box-shadow:0 10px 30px rgba(18,30,60,0.08);width:880px;max-width:95%;transform:translateY(0);animation:float 6s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+    header{display:flex;justify-content:space-between;align-items:center}
+    .map{height:420px;border-radius:12px;background:#eef6ff;margin-top:18px;display:flex;align-items:center;justify-content:center;color:#3563e9}
+    .btn{background:#3563e9;color:white;padding:8px 14px;border-radius:10px;border:none;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <h1>Admin Portal</h1>
+      <div><button class="btn" onclick="refresh()">Refresh</button></div>
+    </header>
+    <p>Fleet status & live tracking (demo)</p>
+    <div class="map" id="map">Live map placeholder — connect to tracking websocket</div>
+  </div>
+
+  <script>
+    function refresh(){ alert('Refresh clicked — connect to API Gateway in production'); }
+    // demo animation: blinking marker inside the map box
+    const map = document.getElementById('map');
+    let on = false;
+    setInterval(()=>{ map.style.opacity = on? '1':'0.6'; on = !on }, 800);
+  </script>
+</body>
+</html>

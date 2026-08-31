@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports: ["5432:5432"]
+
+  mongo:
+    image: mongo:6
+    volumes:
+      - mongo-data:/data/db
+    ports: ["27017:27017"]
+
+  api-gateway:
+    build: ./services/api-gateway
+    env_file: ../.env
+    ports: ["3000:3000"]
+    depends_on:
+      - auth-service
+      - booking-service
+      - tracking-service
+
+  # Other services omitted for brevity in docker-compose sample
+volumes:
+  postgres-data:
+  mongo-data:
